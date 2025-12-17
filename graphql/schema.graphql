@@ -1,0 +1,14 @@
+type User {
+  id: Int
+  name: String
+  email: String!
+  password: String!  # ai ! means ata deta hoba
+}
+type Query{
+  # test: String @field(resolver: "User@Show")
+  # test: String
+  users: [User!]! @all
+  user(id: Int): User 
+  user(id: Int): User @field(resolver: "User@find")
+  
+}
